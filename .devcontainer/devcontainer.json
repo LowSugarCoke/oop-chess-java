@@ -1,0 +1,19 @@
+{
+  "name": "oop-chess-java",
+  "image": "mcr.microsoft.com/devcontainers/java:1-21-bookworm",
+  "features": {
+    "ghcr.io/devcontainers/features/java:1": {
+      "version": "21",
+      "installMaven": true
+    }
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "vscjava.vscode-java-pack",
+        "vscjava.vscode-maven"
+      ]
+    }
+  },
+  "postCreateCommand": "mvn -f practice/pom.xml -q dependency:go-offline && mvn -f answer/pom.xml -q dependency:go-offline"
+}
